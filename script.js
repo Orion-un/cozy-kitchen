@@ -24,7 +24,6 @@ const config = {
   scene: [MenuScene, FridgeScene, KitchenScene]
 };
 
-const game = new Phaser.Game(config);
 
 // Глобальное состояние между сценами
 const REG = {
@@ -595,3 +594,7 @@ function drawPanTexture(scene) {
   rr(ctx, 118, 40, 26, 14, 6); ctx.fill();
   scene.textures.addCanvas('pan', c);
 }
+
+// Запускаем игру ПОСЛЕ того, как объявлены все сцены-классы:
+// иначе JavaScript падает с ошибкой «Cannot access ... before initialization».
+const game = new Phaser.Game(config);
